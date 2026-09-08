@@ -596,7 +596,7 @@ function initTerminal() {
       <div>4. <span style="color: var(--accent-cyan);">Git Stat Analyzer</span> - GitHub 활동 내역 및 커밋 통계 대시보드</div>
     `,
     contact: () => `
-      <div>Email: <span style="color: var(--accent-cyan);">wonho.park.cs@gmail.com</span></div>
+      <div>Email: <span style="color: var(--accent-cyan);">kt97110103@gmail.com</span></div>
       <div>GitHub: <a href="https://github.com/WHgit101" target="_blank" style="color: var(--accent-cyan);">https://github.com/WHgit101</a></div>
     `,
     github: () => {
