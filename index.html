@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>박원호 | Computer Science Portfolio (WHgit101)</title>
+  <meta name="description" content="컴퓨터공학을 전공하는 개발자 박원호의 포트폴리오 웹사이트입니다. 탄탄한 CS 기본기와 문제 해결 열정으로 가치를 만듭니다.">
+  <meta name="keywords" content="박원호, 컴퓨터공학, 개발자, 포트폴리오, WHgit101, Computer Science, Software Engineer">
+  <meta name="author" content="박원호 (Wonho Park)">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://whgit101.github.io/">
+  <meta property="og:title" content="박원호 | Computer Science Portfolio">
+  <meta property="og:description" content="문제를 코드로 해결하는 컴퓨터공학도 박원호입니다.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text x='50%' y='65%' font-size='50' font-weight='bold' fill='white' text-anchor='middle'>WH</text></svg>">
+
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Light Effects -->
+  <div class="ambient-glow" aria-hidden="true">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav">
+        <a href="#hero" class="brand-logo" id="brandLogo">
+          <span class="logo-badge">WH</span>
+          <span class="brand-text">Wonho.<span class="gradient-text">Dev</span></span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" class="nav-link" id="navAbout">소개 (About)</a></li>
+          <li><a href="#skills" class="nav-link" id="navSkills">기술 스택 (Skills)</a></li>
+          <li><a href="#projects" class="nav-link" id="navProjects">프로젝트 (Projects)</a></li>
+          <li><a href="#journey" class="nav-link" id="navJourney">학업 여정 (Journey)</a></li>
+          <li><a href="#terminal" class="nav-link" id="navTerminal">터미널 (Terminal)</a></li>
+          <li><a href="#contact" class="nav-link" id="navContact">연락처 (Contact)</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="테마 전환" title="다크/라이트 모드 전환">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <a href="https://github.com/WHgit101" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub 프로필" title="GitHub 바로가기">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="container">
+      <div class="hero-content-wrapper">
+        <div class="hero-intro">
+          <div class="hero-status-pill">
+            <span class="status-dot"></span>
+            <span>컴퓨터공학 전공생 & 열정적인 소프트웨어 엔지니어</span>
+          </div>
+
+          <h1 class="hero-title">
+            안녕하세요,<br>
+            <span class="gradient-text">박원호 (Wonho Park)</span>입니다.
+          </h1>
+
+          <div class="hero-typing-wrap">
+            <p class="hero-description" id="typingText">
+              탄탄한 CS 기본기와 끈기 있는 문제 해결력으로 세상을 이롭게 하는 소프트웨어를 만듭니다.
+            </p>
+          </div>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary" id="heroBtnProjects">
+              <i class="fa-solid fa-code-branch"></i> 프로젝트 살펴보기
+            </a>
+            <a href="#about" class="btn btn-outline" id="heroBtnAbout">
+              <i class="fa-regular fa-user"></i> 자기소개 보기
+            </a>
+            <a href="#terminal" class="btn btn-outline" id="heroBtnTerminal">
+              <i class="fa-solid fa-terminal"></i> 인터랙티브 터미널
+            </a>
+          </div>
+
+          <div class="hero-quick-stats">
+            <div class="stat-item">
+              <h3>CS Major</h3>
+              <p>컴퓨터공학 심화 전공</p>
+            </div>
+            <div class="stat-item">
+              <h3>Core CS</h3>
+              <p>자료구조·알고리즘·OS</p>
+            </div>
+            <div class="stat-item">
+              <h3>GitHub</h3>
+              <p>@WHgit101</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-code-card">
+            <div class="terminal-header">
+              <div class="window-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="terminal-title">developer_profile.cpp</div>
+              <div><i class="fa-solid fa-microchip" style="color: var(--accent-cyan); font-size: 0.8rem;"></i></div>
+            </div>
+            <div class="terminal-body">
+              <div><span class="code-keyword">#include</span> <span class="code-string">&lt;iostream&gt;</span></div>
+              <div><span class="code-keyword">#include</span> <span class="code-string">&lt;string&gt;</span></div>
+              <br>
+              <div><span class="code-keyword">struct</span> <span class="code-func">Engineer</span> {</div>
+              <div>&nbsp;&nbsp;<span class="code-var">std::string</span> name = <span class="code-string">"박원호 (Wonho Park)"</span>;</div>
+              <div>&nbsp;&nbsp;<span class="code-var">std::string</span> major = <span class="code-string">"Computer Science & Eng"</span>;</div>
+              <div>&nbsp;&nbsp;<span class="code-var">std::string</span> github = <span class="code-string">"WHgit101"</span>;</div>
+              <div>&nbsp;&nbsp;<span class="code-keyword">bool</span> isPassionate = <span class="code-num">true</span>;</div>
+              <div>};</div>
+              <br>
+              <div><span class="code-keyword">int</span> <span class="code-func">main</span>() {</div>
+              <div>&nbsp;&nbsp;<span class="code-comment">// 끊임없이 학습하고 성장하는 엔지니어</span></div>
+              <div>&nbsp;&nbsp;<span class="code-var">Engineer</span> wonho;</div>
+              <div>&nbsp;&nbsp;<span class="code-var">std::cout</span> &lt;&lt; <span class="code-string">"Hello, World! I build ideas."</span>;</div>
+              <div>&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-num">0</span>;</div>
+              <div>}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-circle-user"></i> About Me</span>
+        <h2>기본에 충실하며 문제를 집요하게 파고듭니다</h2>
+        <p>복잡한 문제를 작은 단위로 분해하고, 논리적인 알고리즘과 깨끗한 코드로 해결하는 것에 큰 희열을 느낍니다.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-intro-card glass-card">
+          <h3>안녕하세요! 컴퓨터공학도 <span class="gradient-text">박원호</span>입니다.</h3>
+          <p>
+            저는 대학교에서 <span class="highlight">컴퓨터공학(Computer Science & Engineering)</span>을 전공하며 하드웨어 레벨의 컴퓨터 동작 원리부터 고수준의 웹/소프트웨어 애플리케이션 아키텍처까지 폭넓은 지식을 탄탄히 쌓아가고 있습니다.
+          </p>
+          <p>
+            단순히 작동하는 코드를 작성하는 것을 넘어, <strong>"왜 이 자료구조를 선택해야 하는가?", "시간 및 공간 복잡도를 어떻게 최적화할 수 있을까?", "어떻게 하면 유지보수하기 쉬운 클린 코드를 작성할 수 있을까?"</strong>를 항상 질문하며 개발합니다.
+          </p>
+
+          <div class="about-values-grid">
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-cubes"></i></div>
+              <div class="value-info">
+                <h4>탄탄한 CS 기본기</h4>
+                <p>자료구조, 알고리즘, 컴퓨터 구조, 운영체제 등 본질적인 컴퓨터 공학의 원리를 중요하게 생각합니다.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+              <div class="value-info">
+                <h4>논리적인 문제 해결력</h4>
+                <p>오류나 난관에 부딪혔을 때 원인을 끝까지 추적하고, 효율적이고 우아한 해결책을 찾아냅니다.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-users"></i></div>
+              <div class="value-info">
+                <h4>협업과 지속적인 배움</h4>
+                <p>새로운 기술에 두려움 없이 도전하며, 배운 내용을 기록하고 동료들과 나누며 함께 성장합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-academic-card glass-card">
+          <h3><i class="fa-solid fa-graduation-cap" style="color: var(--accent-cyan);"></i> 주요 전공 핵심 이수 과목</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+            체계적인 전공 커리큘럼을 통해 소프트웨어 공학의 기틀을 마련했습니다.
+          </p>
+
+          <div class="cs-courses-list">
+            <div class="course-badge">
+              <i class="fa-solid fa-network-wired"></i>
+              <span>자료구조 & 알고리즘</span>
+            </div>
+            <div class="course-badge">
+              <i class="fa-solid fa-microchip"></i>
+              <span>컴퓨터 구조 & 시스템</span>
+            </div>
+            <div class="course-badge">
+              <i class="fa-solid fa-server"></i>
+              <span>운영체제 (Operating Systems)</span>
+            </div>
+            <div class="course-badge">
+              <i class="fa-solid fa-database"></i>
+              <span>데이터베이스 설계 & SQL</span>
+            </div>
+            <div class="course-badge">
+              <i class="fa-solid fa-globe"></i>
+              <span>컴퓨터 네트워크 & 통신</span>
+            </div>
+            <div class="course-badge">
+              <i class="fa-solid fa-diagram-project"></i>
+              <span>소프트웨어 공학 & 디자인패턴</span>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            "Programs must be written for people to read, and only incidentally for machines to execute."
+            <div style="margin-top: 6px; font-weight: 600; color: var(--accent-cyan); font-style: normal;">— Harold Abelson, SICP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Tech Stack Section -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-laptop-code"></i> Skills & Tech Stack</span>
+        <h2>지속적으로 확장 중인 기술 역량</h2>
+        <p>기초 언어부터 실용적인 프레임워크, 시스템 도구까지 문제를 해결하기 위한 도구들을 학습하고 활용합니다.</p>
+      </div>
+
+      <div class="skills-tabs">
+        <button class="tab-btn active" data-category="all" id="skillTabAll">All Tech</button>
+        <button class="tab-btn" data-category="languages" id="skillTabLang">Languages</button>
+        <button class="tab-btn" data-category="web" id="skillTabWeb">Web & Frameworks</button>
+        <button class="tab-btn" data-category="tools" id="skillTabTools">Systems & Tools</button>
+        <button class="tab-btn" data-category="cs" id="skillTabCS">CS Fundamentals</button>
+      </div>
+
+      <div class="skills-grid" id="skillsContainer">
+        <!-- Skill items populated dynamically via JS for flexibility -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-folder-open"></i> Projects</span>
+        <h2>직접 만들며 배운 프로젝트 쇼케이스</h2>
+        <p>컴퓨터공학 원리와 실무 기술을 결합하여 구현한 주요 프로젝트들입니다.</p>
+      </div>
+
+      <div class="projects-grid" id="projectsContainer">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Terminal Section -->
+  <section id="terminal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-terminal"></i> Interactive Shell</span>
+        <h2>개발자 터미널 체험하기</h2>
+        <p>직접 명령어를 입력하여 저에 대한 정보를 탐색해 보세요. (힌트: <code>help</code>를 입력해보세요)</p>
+      </div>
+
+      <div class="terminal-section-wrap">
+        <div class="interactive-terminal">
+          <div class="terminal-header">
+            <div class="window-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="terminal-title">wonho@cs-hub: ~ (bash)</div>
+            <div class="term-badge">Live Interactive</div>
+          </div>
+
+          <div class="terminal-content" id="terminalScreen">
+            <div class="terminal-history" id="terminalHistory">
+              <div>Welcome to <span style="color: var(--accent-cyan); font-weight: bold;">Wonho's CS Interactive Shell v1.0.0</span></div>
+              <div>Type <span style="color: #fbbf24; font-weight: bold;">'help'</span> to view available commands, or <span style="color: var(--accent-emerald); font-weight: bold;">'whoami'</span> to learn about me.</div>
+            </div>
+
+            <div class="terminal-prompt-line">
+              <span class="prompt-path">wonho@cs-hub</span>:<span class="prompt-symbol">~$</span>
+              <input type="text" id="terminalInput" class="term-input" autocomplete="off" spellcheck="false" placeholder="명령어를 입력하세요 (예: help, whoami, skills)..." autofocus>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic & Coding Journey Section -->
+  <section id="journey">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-road"></i> Journey</span>
+        <h2>성장 과정 및 활동 여정</h2>
+        <p>컴퓨터공학을 탐구하고 좋은 소프트웨어 엔지니어로 거듭나기 위한 발자취입니다.</p>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">CURRENT • 2024 ~ Present</div>
+            <h4>실전 프로젝트 구현 및 심화 CS 학습</h4>
+            <p>
+              웹 풀스택 애플리케이션 개발과 병행하여 운영체제, 분산 시스템, 최신 소프트웨어 아키텍처를 학습하고 있습니다. 오픈소스 기여 및 실전 협업 프로젝트에 지속적으로 참여하고 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">2023 ~ 2024</div>
+            <h4>알고리즘 문제 해결(PS) 및 자료구조 집중 훈련</h4>
+            <p>
+              백준(Baekjoon), 프로그래머스 등의 플랫폼을 통해 300+개 이상의 알고리즘 문제를 해결하며 그래프 탐색, 동적 계획법, 트리 구조에 대한 깊은 이해도를 길렀습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">2022 ~ 2023</div>
+            <h4>컴퓨터공학 전공 진입 & 프로그래밍 기초 확립</h4>
+            <p>
+              C/C++를 통한 포인터 및 메모리 관리 원리 습득, Python을 통한 자동화 스크립트 작성, 객체지향 프로그래밍(OOP) 패러다임과 컴퓨터 구조의 기초를 확립했습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Contact</span>
+        <h2>함께 이야기 나누고 싶으신가요?</h2>
+        <p>새로운 프로젝트 제안, 학업/기술 이야기, 커피챗 등 언제든지 편하게 연락해 주세요!</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card glass-card">
+          <h3>연락처 및 소셜 채널</h3>
+          <p>
+            질문이나 협업 요청이 있으시면 아래 채널을 통해 연락주시면 빠르게 확인 후 회신드리겠습니다.
+          </p>
+
+          <div class="contact-channels">
+            <div class="channel-item">
+              <div class="channel-left">
+                <i class="fa-solid fa-envelope channel-icon"></i>
+                <div class="channel-text">
+                  <h5>Email</h5>
+                  <span id="emailText">kt97110103@gmail.com</span>
+                </div>
+              </div>
+              <button class="copy-badge-btn" id="copyEmailBtn">복사하기</button>
+            </div>
+
+            <a href="https://github.com/WHgit101" target="_blank" rel="noopener noreferrer" class="channel-item">
+              <div class="channel-left">
+                <i class="fa-brands fa-github channel-icon"></i>
+                <div class="channel-text">
+                  <h5>GitHub</h5>
+                  <span>github.com/WHgit101</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square" style="color: var(--text-tertiary);"></i>
+            </a>
+
+            <div class="channel-item">
+              <div class="channel-left">
+                <i class="fa-solid fa-graduation-cap channel-icon"></i>
+                <div class="channel-text">
+                  <h5>Status</h5>
+                  <span>Computer Science Undergraduate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card glass-card">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="senderName" class="form-label">보내시는 분 성함 / 소속</label>
+              <input type="text" id="senderName" class="form-input" placeholder="홍길동 (OO대학교 / OO기업)" required>
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail" class="form-label">답변 받으실 이메일 주소</label>
+              <input type="email" id="senderEmail" class="form-input" placeholder="example@domain.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="messageBody" class="form-label">메시지 내용</label>
+              <textarea id="messageBody" class="form-textarea" placeholder="프로젝트 제안, 질문, 인사 등 남기실 말씀을 입력해 주세요." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;" id="btnSubmitMessage">
+              <i class="fa-solid fa-paper-plane"></i> 메시지 전송하기
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-left">
+          <p>© 2026 박원호 (Wonho Park). Built with HTML, CSS & JavaScript.</p>
+          <p style="font-size: 0.8rem; margin-top: 4px; color: var(--text-tertiary);">Hosted on GitHub Pages (WHgit101.github.io)</p>
+        </div>
+
+        <div class="footer-socials">
+          <a href="https://github.com/WHgit101" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="#hero" class="social-link" title="맨 위로 이동">
+            <i class="fa-solid fa-arrow-up"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-overlay" id="projectModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="닫기">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalContent">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
