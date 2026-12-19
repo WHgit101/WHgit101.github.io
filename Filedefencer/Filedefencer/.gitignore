@@ -1,0 +1,24 @@
+# 빌드 결과물
+build/
+*.o
+/filedefencer
+tests/lockhold
+
+# 환경 설정 / 비밀 값
+.env
+
+# 시험·시연 중 생기는 임시 경로
+fdroot/
+demo/
+
+# LaTeX 중간 파일 (PDF와 .tex 는 올린다)
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.xdv
+
+# 편집기, OS
+*.swp
+*~
+.DS_Store
