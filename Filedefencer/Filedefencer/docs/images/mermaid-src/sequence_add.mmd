@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor A as 관리자
+    participant C as filedefencer CLI
+    participant S as 제어 소켓
+    participant D as 데몬
+    participant F as 설정 파일
+    A->>C: filedefencer add /data
+    C->>C: 상대경로를 절대경로로 변환
+    C->>S: connect (서비스 실행 여부는 pid 잠금으로 확인)
+    C->>S: "ADD\t/data\n"
+    S->>D: poll 로 깨어남, ctl_handle()
+    D->>D: cfg_rule_add: 존재·중복·격리 경로·파일시스템 검증
+    D->>D: 하위 디렉토리 재귀 inotify 등록
+    D->>F: 임시 파일 작성 후 rename (원자적 저장)
+    D-->>C: "OK\n보호 규칙 추가: /data (감시 디렉토리 4개)"
+    C-->>A: 결과 출력, 종료 코드 0

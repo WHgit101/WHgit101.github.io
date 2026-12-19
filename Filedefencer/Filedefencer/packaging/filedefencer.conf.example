@@ -1,0 +1,13 @@
+# filedefencer 설정 파일 예시 (/etc/filedefencer/filedefencer.conf)
+# filedefencer add/delete/mode/policy/logging 명령이 이 파일을 자동으로 갱신합니다.
+# 직접 고친 뒤에는 "filedefencer reload" (또는 systemctl reload filedefencer) 로 적용합니다.
+quarantine=/var/lib/filedefencer/quarantine
+log=/var/log/filedefencer.log
+window=10
+warn=30
+danger=60
+mode=enforce
+logging=low
+# hook=/usr/local/bin/notify.sh
+# exclude_ext=iso
+rule=/home/user/Documents

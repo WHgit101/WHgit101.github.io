@@ -1,0 +1,20 @@
+[Unit]
+Description=filedefencer - 실시간 파일 행위 분석 기반 악성 활동 탐지·대응 서비스
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/filedefencer daemon
+ExecReload=/usr/local/sbin/filedefencer reload
+ExecStop=/usr/local/sbin/filedefencer stop
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=25
+# 서비스는 파일을 이동·권한 변경해야 하므로 root로 실행한다.
+# 주의: ProtectSystem/ProtectHome/PrivateTmp/ReadWritePaths 같은 샌드박스 옵션을 넣지 말 것.
+#  - 보호 대상은 사용자가 임의로 지정하는 경로라 샌드박스가 보호 기능을 막는다.
+#  - 존재하지 않는 경로가 ReadWritePaths 등에 있으면 status=226/NAMESPACE 로 시작에 실패한다.
+#  디렉토리(/run/filedefencer, /var/lib/filedefencer)는 데몬이 직접 만든다.
+
+[Install]
+WantedBy=multi-user.target

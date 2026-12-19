@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> 중지
+    중지 --> 실행중: start (잠금 획득, 복구, 소켓 개설)
+    실행중 --> 중지: stop / SIGTERM
+    state 실행중 {
+        [*] --> NORMAL
+        NORMAL --> WARN: 점수 ≥ 30
+        WARN --> DANGER: 점수 ≥ 60
+        DANGER --> WARN: 점수 하락
+        WARN --> NORMAL: 점수 < 30
+    }

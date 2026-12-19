@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant P as 의심 프로세스
+    participant K as 커널 inotify
+    participant D as 데몬
+    participant M as manifest
+    participant H as 알림 훅
+    P->>K: 파일 덮어쓰기 후 .locked 로 이름 변경
+    K->>D: IN_CLOSE_WRITE, IN_MOVED_FROM/TO
+    D->>D: 엔트로피 계산, 이름 쌍 매칭, 시간 창 갱신
+    D->>D: score_evaluate() → WARN → DANGER
+    D->>M: PENDING 기록 (fsync)
+    D->>D: rename → 격리 디렉토리, chmod 0400
+    D->>M: QUARANTINED 기록
+    D->>H: fork + execve (환경변수 전달)
+    D->>D: 로그 QUAR 기록

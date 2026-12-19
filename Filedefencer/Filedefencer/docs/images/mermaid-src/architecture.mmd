@@ -1,0 +1,14 @@
+flowchart TB
+    CLI["CLI (cli.c)"] -- "Unix 소켓 요청/응답" --> CTL["제어부 (ctl.c)"]
+    CLI -- "중지 시 직접 수정" --> CONF[("설정 파일")]
+    CTL --> CFG["config.c"] --> CONF
+    subgraph 데몬
+      MAIN["메인 루프 poll (main.c)"] --> EV["이벤트 (events.c, watch.c)"]
+      EV --> WIN["시간 창·점수 (window.c, score.c)"]
+      EV --> ENT["엔트로피·패턴"]
+      WIN --> Q["격리 (quarantine.c)"] --> MAN[("manifest")]
+      WIN --> AL["알림 훅 (alert.c)"]
+      MAIN --> CTL
+    end
+    EV <-- inotify --> KERNEL["Linux 커널"]
+    CLI --> REL["list/release (release.c)"] --> MAN
